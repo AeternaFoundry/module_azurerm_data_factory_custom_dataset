@@ -16,5 +16,15 @@ resource "azurerm_data_factory_custom_dataset" "data_factory_custom_datasets" {
     name       = each.value.linked_service.name
     parameters = each.value.linked_service.parameters
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
